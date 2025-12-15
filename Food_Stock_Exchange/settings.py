@@ -45,6 +45,7 @@ INSTALLED_APPS = [
     'registration.apps.RegistrationConfig',
     'web.apps.WebConfig',
     'crispy_forms',
+    'crispy_bootstrap4',
     'import_export',
 ]
 
@@ -130,6 +131,6 @@ USE_TZ = True
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 STATIC_URL = '/static/'
 
-CRISPY_TEMPLATES_PACK = 'bootstrap4'
+CRISPY_TEMPLATE_PACK = 'bootstrap4'
 
-django_heroku.settings(locals())  # This will change lot of changes for produciton like whitenoise, database and all
+# django_heroku.settings(locals())  # This will change lot of changes for produciton like whitenoise, database and all

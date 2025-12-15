@@ -22,3 +22,12 @@ Password - 123123<br />
 
 Username - Chatbot<br />
 Password - foodmarket123<br />
+
+# Steps:
+
+## Setting my Envrionment:
+
+```
+python -m venv myenv
+myenv\Scripts\activate
+```
