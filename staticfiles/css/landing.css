@@ -27,6 +27,32 @@ header .logo img {
   width: 100%;
 }
 
+header nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+header nav a {
+  color: #3d434f;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  background: transparent;
+}
+
+header nav a:hover {
+  background: rgba(0, 255, 179, 0.2);
+  color: #3d434f;
+}
+
+header nav a::after {
+  display: none;
+}
+
 .qrcode {
   height: 200px;
   width: 100px;
@@ -398,4 +424,267 @@ main .features1 .slideshow .slides .names {
 main .features1 .slideshow .slides .names span {
   display: inline-block;
   width: 10px;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 1200px) {
+  header {
+    width: 85%;
+  }
+
+  main .Slide {
+    width: 85%;
+  }
+
+  main .title .header {
+    background-size: auto 70%;
+  }
+
+  main .title .header h1 {
+    font-size: 80px;
+  }
+
+  main .project h2,
+  main .features h2,
+  main .used h2 {
+    font-size: 50px;
+  }
+
+  main .features .slideshow .slides .slide {
+    grid-template-columns: auto auto;
+    gap: 30px;
+  }
+}
+
+@media screen and (max-width: 992px) {
+  header {
+    width: 90%;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  header nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  main .Slide {
+    width: 90%;
+  }
+
+  main .title .header {
+    margin: 100px auto;
+    background-size: auto 50%;
+    height: auto;
+    min-height: 400px;
+  }
+
+  main .title .header h1 {
+    font-size: 60px;
+    width: 90%;
+  }
+
+  main .title .header p {
+    width: 90%;
+    font-size: 1.2em;
+  }
+
+  main .project h2,
+  main .features h2,
+  main .used h2 {
+    font-size: 40px;
+    width: 90%;
+  }
+
+  main .project p,
+  main .features p {
+    width: 90%;
+    font-size: 1.5em;
+  }
+
+  main .project .gallery {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  main .project .gallery .small {
+    margin-top: 0;
+  }
+
+  main .features .slideshow {
+    padding: 60px 40px;
+  }
+
+  main .features .slideshow .slides .slide {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  main .features .slideshow .slides .slide div {
+    max-width: 100%;
+  }
+
+  main .used .logos1,
+  main .used .logos2 {
+    grid-template-columns: auto auto;
+    margin: 0 20px;
+  }
+
+  main .features1 .slideshow {
+    width: 100%;
+    padding: 40px 30px;
+  }
+
+  main .features1 .slideshow .slides .names {
+    grid-template-columns: 1fr;
+    row-gap: 30px;
+  }
+
+  footer {
+    width: 90%;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  header nav a {
+    font-size: 14px;
+    padding: 8px 15px;
+  }
+
+  main .title {
+    height: auto;
+    min-height: 70vh;
+  }
+
+  main .title .header {
+    margin: 50px auto;
+    background-image: none;
+    min-height: 300px;
+  }
+
+  main .title .header h1 {
+    font-size: 45px;
+    width: 100%;
+  }
+
+  main .title .header p {
+    width: 100%;
+    font-size: 1.1em;
+  }
+
+  main .project h2,
+  main .features h2,
+  main .used h2 {
+    font-size: 32px;
+    width: 100%;
+  }
+
+  main .project p,
+  main .features p,
+  main .used p {
+    width: 100%;
+    font-size: 1.2em;
+  }
+
+  main .features .slideshow {
+    padding: 40px 30px;
+  }
+
+  main .used img {
+    width: 150px;
+  }
+
+  a, #read {
+    font-size: 20px;
+  }
+
+  main .features1.Slide h1 {
+    font-size: 2em;
+  }
+}
+
+@media screen and (max-width: 576px) {
+  header {
+    margin: 20px auto;
+  }
+
+  header .logo {
+    width: 200px;
+  }
+
+  header nav {
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+  }
+
+  header nav a {
+    width: 100%;
+    text-align: center;
+  }
+
+  main .title .header h1 {
+    font-size: 35px;
+  }
+
+  main .title .header p {
+    font-size: 1em;
+  }
+
+  main .project h2,
+  main .features h2,
+  main .used h2 {
+    font-size: 28px;
+  }
+
+  main .project p,
+  main .features p,
+  main .used p {
+    font-size: 1em;
+  }
+
+  main .features .slideshow {
+    padding: 30px 20px;
+  }
+
+  main .features .slideshow .slides .slide div h4 {
+    font-size: 24px;
+  }
+
+  main .features .slideshow .slides .slide div p {
+    font-size: 14px;
+  }
+
+  main .used .logos1,
+  main .used .logos2 {
+    grid-template-columns: 1fr;
+    margin: 0;
+  }
+
+  main .used img {
+    width: 120px;
+  }
+
+  main .features1 .slideshow {
+    padding: 30px 20px;
+  }
+
+  main .features1.Slide h1 {
+    font-size: 1.5em;
+  }
+
+  footer {
+    width: 90%;
+    margin: 50px auto 30px;
+  }
+
+  footer .logo {
+    width: 200px;
+  }
+
+  footer p {
+    width: 100%;
+  }
 }

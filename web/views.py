@@ -43,7 +43,6 @@ def stock_load_ajax(request):
         ("8", "White Wine"),
     )
     if request.method == 'GET':
-        print("------Check----------")
         all_drinks = barMenu.objects.all().order_by('drinktype')
 
         for i in all_drinks:

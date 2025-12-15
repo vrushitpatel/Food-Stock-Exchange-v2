@@ -21,12 +21,33 @@
   height: calc(100vh - 330px);
   margin: 0 20px;
   overflow: hidden;
-  overflow-y: scroll;
+  overflow-y: auto;
   padding-bottom: 15px;
   margin-bottom: 15px;
   padding-top: 10px;
   margin-left: 5px;
   margin-right: 5px;
+  display: flex;
+  flex-direction: column;
+  scroll-behavior: smooth;
+}
+
+.chatBotPage .chattingArea::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chatBotPage .chattingArea::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+}
+
+.chatBotPage .chattingArea::-webkit-scrollbar-thumb {
+  background: rgba(239, 104, 72, 0.5);
+  border-radius: 10px;
+}
+
+.chatBotPage .chattingArea::-webkit-scrollbar-thumb:hover {
+  background: rgba(239, 104, 72, 0.7);
 }
 
 .chatBotPage .chatUser {
@@ -71,6 +92,17 @@
   transition: all 0.3s ease-out;
   box-shadow: -3px -3px 10px #fc48205e, 7px 7px 10px rgba(24, 24, 24, 0.438);
   background-image: linear-gradient(45deg, #ff3a0ee5, #ee5330);
+  cursor: pointer;
+}
+
+.chatBotPage .chatUser button:hover {
+  transform: translateY(-2px);
+  box-shadow: -3px -3px 15px #fc482088, 7px 7px 15px rgba(24, 24, 24, 0.6);
+}
+
+.chatBotPage .chatUser button:active {
+  transform: translateY(0);
+  box-shadow: -2px -2px 8px #fc48205e, 5px 5px 8px rgba(24, 24, 24, 0.438);
 }
 
 .chatBotPage .chatUser button.yesBtn {
@@ -78,9 +110,25 @@
   background-image: linear-gradient(45deg, #259e00, #3bb43b);
 }
 
+.chatBotPage .chatUser button.yesBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: -5px -5px 15px #0b2c00f0, 7px 7px 15px rgba(24, 24, 24, 0.7);
+}
+
+.chatBotPage .chatUser button.yesBtn:active {
+  transform: translateY(0);
+  box-shadow: -3px -3px 8px #0b2c00d0, 5px 5px 8px rgba(24, 24, 24, 0.514);
+}
+
 .chatBotPage .chatUser.disable button {
   box-shadow: -3px -3px 10px #1d1d1d5e, 7px 7px 10px rgba(24, 24, 24, 0.438);
   background-image: linear-gradient(45deg, #0f1014, #0f1014);
+  cursor: not-allowed;
+}
+
+.chatBotPage .chatUser.disable button:hover {
+  transform: none;
+  box-shadow: -3px -3px 10px #1d1d1d5e, 7px 7px 10px rgba(24, 24, 24, 0.438);
 }
 
 .chatBotPage .chatUser.disable button p {
@@ -139,10 +187,13 @@
   padding: 15px 20px;
   color: white;
   margin-left: 15px;
-  width: 70%;
+  margin-bottom: 12px;
+  width: 75%;
+  max-width: 85%;
   border-radius: 10px 10px 10px 0;
   box-shadow: -5px -5px 10px rgba(17, 17, 22, 0.712),
     5px 5px 5px rgba(24, 24, 24, 0.12);
+  word-wrap: break-word;
 }
 
 .chatBotPage .chattingArea .chat.user_chat {
@@ -150,34 +201,25 @@
 }
 
 .chatBotPage .chattingArea .chat::before {
-  content: "Bot Name";
-  font-size: smaller;
-  margin-bottom: 10px;
+  content: "Bar Exchange Bot";
+  font-size: 0.75rem;
+  margin-bottom: 8px;
   color: #ef6848;
+  font-weight: 600;
+  display: block;
 }
 
 .chatBotPage .chattingArea .chat p {
-  margin: 0;
-  padding-top: 7px;
-  margin-top: 5px;
-  position: relative;
-  letter-spacing: -0.12em;
-}
-
-.chatBotPage .chattingArea .chat p::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 40px;
-  height: 2px;
-  background-color: white;
+  margin: 5px 0 0 0;
+  letter-spacing: normal;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
 }
 
 .chatBotPage .chattingArea .chat.user_chat {
   border-radius: 10px 10px 0 10px;
-  position: relative;
-  right: -40px;
+  margin-left: auto;
   margin-right: 15px;
   padding: 15px 20px;
 }
@@ -199,6 +241,11 @@
 
 .chatBotPage .chattingArea .chat.user_chat::before {
   content: attr(data-attr);
+  color: #3bb43b;
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 8px;
 }
 
 .chatBotPage .chattingArea .chat .chooseLink {

@@ -8,9 +8,7 @@ def registerPage(request):
     if request.method == "POST":
         form = UserRegistrationForm(request.POST)
         if form.is_valid():
-            form.cleaned_data['password1'] = "foodmarket"
-            form.cleaned_data['password2'] = "foodmarket"
-            form.save()
+            user = form.save()
             new_user = authenticate(username=form.cleaned_data['username'],
                                     password=form.cleaned_data['password1'],
                                     )
@@ -25,9 +23,7 @@ def registerPage1(request):
     if request.method == "POST":
         form = UserRegistrationForm(request.POST)
         if form.is_valid():
-            form.cleaned_data['password1'] = "foodmarket"
-            form.cleaned_data['password2'] = "foodmarket"
-            form.save()
+            user = form.save()
             new_user = authenticate(username=form.cleaned_data['username'],
                                     password=form.cleaned_data['password1'],
                                     )

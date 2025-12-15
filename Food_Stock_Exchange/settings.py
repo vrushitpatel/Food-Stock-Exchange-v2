@@ -22,14 +22,12 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/3.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = '9d^8y45m#1g!(nc*7i3rb$_b(-$^$=jha0xil&_mbt$44o@wq+'
-# SECRET_KEY = os.environ.get('BSE_SECRET_KEY')
+SECRET_KEY = os.environ.get('BSE_SECRET_KEY', '9d^8y45m#1g!(nc*7i3rb$_b(-$^$=jha0xil&_mbt$44o@wq+')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get('DEBUG', 'False') == 'True'
 
-# ALLOWED_HOSTS = ['barstockexchange.herokuapp.com']
-ALLOWED_HOSTS = ['*']
+ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
 
 
 # Application definition
@@ -132,5 +130,8 @@ STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 STATIC_URL = '/static/'
 
 CRISPY_TEMPLATE_PACK = 'bootstrap4'
+
+# Django 4.2+ required setting
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # django_heroku.settings(locals())  # This will change lot of changes for produciton like whitenoise, database and all

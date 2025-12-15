@@ -13,6 +13,8 @@ from django.core import serializers
 
 # Create your views here.
 
+# WARNING: These global variables are not thread-safe and should be replaced with
+# session-based or request-based storage in a production environment
 dname = ""
 dqty = ""
 dprice = ""
@@ -198,9 +200,6 @@ def chatroom(request, pk: int):
         dsavings = request.POST['dsavings']
         dtype = request.POST['dtype']
 
-        # print(dname, dqty, dprice, dsavings)
-        # print("------------------------")
-
         msg = ""
         
         if Decimal(dsavings) > 0:
@@ -215,26 +214,14 @@ def chatroom(request, pk: int):
 
         msg1 = str(dtype)
 
-        print(msg1)
-        print(msg_className, Decimal(dsavings) > 0)
-
         msg_price = send_reply_price(msg)
         msg_drink = send_reply_drink(msg1)
-        msg_confirm = dname + " ( " + dqty + " )" + " for " + dprice + " each."
+        msg_confirm = dname + " ( " + dqty + " )" + " for ₹" + dprice + " each."
 
-        bot_sends_msg = msg_confirm + " |" + str(msg_drink) + "  |" + str(msg_price)
-
-        print(str(msg_drink) + " " + str(msg_price))
+        bot_sends_msg = msg_confirm + "\n\n" + str(msg_drink) + "\n\n" + str(msg_price)
 
         m = Message.objects.create(receiver=request.user, sender=other_user, message=bot_sends_msg, className=msg_className)
 
-        # x, y = bargaing(dname, dqty)
-        
-        
-    # x, y = bargaing("White wine", 3)
-    # print(x)
-    # print(y)
-        
     return render(request, "main/home.html", {"other_user": other_user, "request_user": request_user, "messages": messages, 'allcuisine': allcuisine, 'alldrinks': alldrinks, "newest": newest, "recommended": recommended, "recommended_drink": recommended_drink, "all_dishes": all_dishes, "all_ordered": all_ordered})
 
 @login_required
@@ -270,12 +257,10 @@ def ajax_load_messages(request, pk):
                 qty=int(dqty), 
                 cooked=False
                 )
-            x = bargaing(dname, int(dqty))
-            print(x)
+            bargaing(dname, int(dqty))
         else:
             m = Message.objects.create(receiver=request.user, sender=other_user, message="Order Cancelled", className="bot")
-            
-    print(message_list)
+
     return JsonResponse(message_list, safe=False)
 
 @login_required
@@ -296,28 +281,23 @@ def ajax_load_messages1(request, pk):
     
     if request.method == "POST":
         message = json.loads(request.body)
-        bot_message, className = send_reply_drink(message)
-        print(className)
-        m = Message.objects.create(receiver=request.user, sender=other_user, message=bot_message, className=className)
+        bot_message = send_reply_drink(message)
+        m = Message.objects.create(receiver=request.user, sender=other_user, message=bot_message, className="bot")
         message_list.append({
             "sender": "foodmarket",
             "message": bot_message,
             "sent": True,
             "className": "bot",
         })
-        print(bot_message)
     return JsonResponse(message_list, safe=False)
 
 
 def search_view(request):
     if request.method == "POST":
         search_word = request.POST['data']
-        print(search_word)
     return render(request, "main/home.html")
 
 
 def order(request):
-    pk1 = request.user.pk
-    print(pk1)
-    all_ordered = ordered.objects.all().filter(user = pk1)
+    all_ordered = ordered.objects.all().filter(user = request.user)
     return render(request, "main/order.html", {"all_ordered": all_ordered})

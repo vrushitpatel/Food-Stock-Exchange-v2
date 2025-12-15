@@ -220,25 +220,11 @@
 			<span style="color: #3bb43b;">Online</span>
 		</div>
 		<div class="chattingArea messages-area">
-			<br />
 			{% for message in messages %}
-			<div class="chat 
-			    {{message.className}}">
-				<p>
-					{% for msg in message.message %}
-					{% if msg == "|" %}
-					<br>
-					{% elif msg == " " %}
-					&nbsp;
-					{% else %}
-					{{msg}}
-					{% endif %}
-					{% endfor %}
-				</p>
+			<div class="chat {{message.className}}">
+				<p>{{ message.message }}</p>
 			</div>
-			<br />
 			{% endfor %}
-			<br />
 
 			<!-- {% for i in allChat %}
 

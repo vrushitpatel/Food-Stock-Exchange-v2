@@ -50,7 +50,7 @@ def bargaing( name, quantity ):
 
     all_drinks = barMenu.objects.all().filter(drinktype=drinktype).exclude(name=name)
 
-    ordered[0].current_price = ordered[0].current_price + (ordered[0].actual_price * decimal.Decimal(quantity/100))
+    ordered[0].current_price = ordered[0].current_price + (ordered[0].actual_price * decimal.Decimal(quantity) / decimal.Decimal(100))
     ordered[0].tot_qty = ordered[0].tot_qty + quantity
     ordered[0].savings = ordered[0].actual_price - ordered[0].current_price
     
@@ -67,7 +67,7 @@ def bargaing( name, quantity ):
 
     for i in all_drinks:
       i.old_price = i.current_price
-      i.current_price = i.current_price - decimal.Decimal((ordered[0].actual_price * decimal.Decimal(quantity/100)/2))
+      i.current_price = i.current_price - decimal.Decimal((ordered[0].actual_price * decimal.Decimal(quantity) / decimal.Decimal(100) / 2))
       i.savings = i.actual_price - i.current_price
 
       if i.savings > 0:
